@@ -1,0 +1,6 @@
+{
+  "name": "MerchCraft AI",
+  "description": "Upload your logo to place on product mockups, generate AI photo-realistic merch shots, customize print settings, and export print-ready files and tech packs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
