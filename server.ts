@@ -38,6 +38,42 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// AdSense Verification File Route
+app.get('/ads.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('google.com, pub-1757154317313070, DIRECT, f08c47fec0942fa0\n');
+});
+
+// SEO: robots.txt for Search Crawlers & Google AdSense Bot
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send(`User-agent: *
+Allow: /
+Allow: /ads.txt
+Allow: /api/health
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://ais-dev-kqubzpt3suh4e3wwkx7pdz-742482366118.asia-east1.run.app/sitemap.xml
+`);
+});
+
+// SEO: sitemap.xml for Google Search Console
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  const now = new Date().toISOString();
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemapindices.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <url>
+    <loc>https://ais-dev-kqubzpt3suh4e3wwkx7pdz-742482366118.asia-east1.run.app/</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
+});
+
 // AI Photorealistic Mockup Generation Route
 app.post('/api/generate-mockup', async (req, res) => {
   try {

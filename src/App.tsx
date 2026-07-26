@@ -7,6 +7,10 @@ import { BatchPreviewGrid } from './components/BatchPreviewGrid';
 import { AiStudioRenders } from './components/AiStudioRenders';
 import { PrintReadyExportModal } from './components/PrintReadyExportModal';
 import { TechPackModal } from './components/TechPackModal';
+import { PartnershipModal } from './components/PartnershipModal';
+import { LegalPagesModal } from './components/LegalPagesModal';
+import { AdSenseBanner } from './components/AdSenseBanner';
+import { SeoContentGuide } from './components/SeoContentGuide';
 
 import { ProductSpec, LogoItem, PlacementConfig, LogoAnalysis, AiMockupResult } from './types';
 import { PRODUCTS } from './data/products';
@@ -38,6 +42,14 @@ export default function App() {
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [isTechPackModalOpen, setIsTechPackModalOpen] = useState(false);
+  const [isPartnershipModalOpen, setIsPartnershipModalOpen] = useState(false);
+  const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
+  const [legalDefaultTab, setLegalDefaultTab] = useState<'privacy' | 'terms' | 'about' | 'guide'>('about');
+
+  const handleOpenLegal = (tab: 'privacy' | 'terms' | 'about' | 'guide' = 'about') => {
+    setLegalDefaultTab(tab);
+    setIsLegalModalOpen(true);
+  };
 
   // Analyze initial sample logo on mount
   useEffect(() => {
@@ -135,6 +147,8 @@ export default function App() {
         setActiveTab={setActiveTab}
         aiRenderCount={aiRenders.length}
         hasLogo={Boolean(selectedLogo)}
+        onOpenPartnership={() => setIsPartnershipModalOpen(true)}
+        onOpenLegal={handleOpenLegal}
       />
 
       {/* Main Container */}
@@ -216,11 +230,43 @@ export default function App() {
             </button>
           </div>
         )}
+
+        {/* High-Quality SEO Content & Guide Section for AdSense Indexation & Crawling */}
+        <SeoContentGuide />
+
+        {/* Google AdSense Compliant Banner Slot */}
+        <AdSenseBanner />
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500">
-        <p>MerchCraft AI • On-Demand Merchandise Mockups & Print Production Suite</p>
+      {/* Footer with Mandatory Legal & Policy Links for AdSense Approval */}
+      <footer className="border-t border-slate-900 bg-slate-950 py-8 text-center text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 w-full space-y-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-slate-400 font-medium">
+            <button onClick={() => handleOpenLegal('about')} className="hover:text-amber-400 transition-colors">
+              서비스 소개 (About Us)
+            </button>
+            <span className="text-slate-800">•</span>
+            <button onClick={() => handleOpenLegal('guide')} className="hover:text-amber-400 transition-colors">
+              굿즈 인쇄 가이드
+            </button>
+            <span className="text-slate-800">•</span>
+            <button onClick={() => handleOpenLegal('privacy')} className="hover:text-amber-400 transition-colors font-semibold text-slate-300">
+              개인정보 처리방침 (Privacy Policy)
+            </button>
+            <span className="text-slate-800">•</span>
+            <button onClick={() => handleOpenLegal('terms')} className="hover:text-amber-400 transition-colors">
+              이용약관 (Terms)
+            </button>
+            <span className="text-slate-800">•</span>
+            <button onClick={() => setIsPartnershipModalOpen(true)} className="hover:text-amber-400 transition-colors text-amber-400 font-semibold">
+              비즈니스 제휴 및 B2B 문의
+            </button>
+          </div>
+
+          <p className="text-slate-600 text-[11px]">
+            MerchCraft AI • On-Demand Merchandise Mockups & Print Production Suite. All Rights Reserved.
+          </p>
+        </div>
       </footer>
 
       {/* Modals */}
@@ -239,6 +285,17 @@ export default function App() {
         logoAnalysis={logoAnalysis}
         isOpen={isTechPackModalOpen}
         onClose={() => setIsTechPackModalOpen(false)}
+      />
+
+      <PartnershipModal
+        isOpen={isPartnershipModalOpen}
+        onClose={() => setIsPartnershipModalOpen(false)}
+      />
+
+      <LegalPagesModal
+        isOpen={isLegalModalOpen}
+        onClose={() => setIsLegalModalOpen(false)}
+        defaultTab={legalDefaultTab}
       />
     </div>
   );

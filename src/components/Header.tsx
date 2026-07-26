@@ -1,11 +1,13 @@
 import React from 'react';
-import { Shirt, Sparkles, Layers, FileCheck, Image as ImageIcon, Zap } from 'lucide-react';
+import { Shirt, Sparkles, Layers, FileCheck, Zap } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'studio' | 'batch' | 'gallery' | 'techpack';
   setActiveTab: (tab: 'studio' | 'batch' | 'gallery' | 'techpack') => void;
   aiRenderCount: number;
   hasLogo: boolean;
+  onOpenPartnership?: () => void;
+  onOpenLegal?: (tab?: 'privacy' | 'terms' | 'about' | 'guide') => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
